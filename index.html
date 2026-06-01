@@ -100,6 +100,17 @@
   }
   .flavor-dot.active { background: #fff; width: 18px; border-radius: 3px; }
 
+  .main-flavor-label {
+    position: absolute;
+    bottom: 14px; left: 50%; transform: translateX(-50%);
+    background: rgba(0,0,0,.55);
+    color: #fff; font-size: 13px; font-weight: 700;
+    padding: 5px 14px; border-radius: 20px;
+    white-space: nowrap; z-index: 2;
+    opacity: 0; transition: opacity .2s;
+  }
+  .main-flavor-label.visible { opacity: 1; }
+
   /* 오른쪽: 상품 정보 */
   .col-info {
     flex: 1; padding: 20px 24px 24px;
@@ -433,12 +444,8 @@
     <!-- 왼쪽: 갤러리 (단일 이미지) -->
     <div class="col-gallery">
       <div class="main-image">
-        <div class="main-image-bg" id="mainBg" style="background:linear-gradient(145deg,#ff6b9d,#ff8c69);"></div>
-        <div class="main-image-content">
-          <span class="product-emoji" id="mainEmoji">🍓</span>
-          <div class="product-name">말론바 ZERO</div>
-          <div class="product-sub" id="mainFlavor">맛을 선택해 주세요</div>
-        </div>
+        <img src="malonba_thumb.png" alt="말론바 ZERO" style="width:100%;height:100%;object-fit:cover;display:block;">
+        <div class="main-flavor-label" id="mainFlavor"></div>
       </div>
     </div>
 
@@ -486,7 +493,7 @@
           <li><span class="feat-fire">🔥</span><span><span class="feat-tag">[특허 출원]</span> <span class="em">무니코틴 타격감 극대화</span> 구조</span></li>
           <li><span class="feat-fire">🔥</span><span><span class="em">액상충전 X</span> 간편한 일회용</span></li>
           <li><span class="feat-fire">🔥</span><span><span class="em">누수 ZERO</span> : 말론의 기술력이 만든 누수 방지 시스템</span></li>
-          <li><span class="feat-fire">🔥</span><span>하나로 <span class="em">2주도 거뜬한 21ml 초대용량</span></span></li>
+          <li><span class="feat-fire">🔥</span><span>하나로 <span class="em">3주도 거뜬한 21ml 초대용량</span></span></li>
         </ul>
       </div>
 
@@ -596,9 +603,9 @@
   function switchImage(idx) {
     currentIdx = idx;
     const f = flavors[idx];
-    document.getElementById('mainBg').style.background = f.bg;
-    document.getElementById('mainEmoji').textContent = f.emoji;
-    document.getElementById('mainFlavor').textContent = f.sub;
+    const label = document.getElementById('mainFlavor');
+    label.textContent = f.name + ' · 21ml';
+    label.classList.add('visible');
   }
 
   function onSelectFlavor(sel) {
