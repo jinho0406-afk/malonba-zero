@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>말론바 ZERO - 비밀링크 특가</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR', sans-serif;
+    background: #f5f5f5;
+    color: #111;
+    font-size: 14px;
+  }
+  .page-wrapper {
+    max-width: 960px;
+    margin: 0 auto;
+    background: #fff;
+    min-height: 100vh;
+  }
+
+  /* ═══ 상단 2단 ═══ */
+  .product-top {
+    display: flex;
+    align-items: stretch;
+    min-height: 580px;
+    border-bottom: 1px solid #efefef;
+  }
+
+  /* 왼쪽: 갤러리 */
+  .col-gallery {
+    width: 46%;
+    flex-shrink: 0;
+    display: flex;
+    position: sticky;
+    top: 0;
+    align-self: flex-start;
+    height: 100vh;
+    max-height: 580px;
+  }
+  .thumb-strip {
+    display: flex; flex-direction: column; gap: 6px;
+    padding: 10px 7px; width: 70px; flex-shrink: 0;
+    overflow-y: auto; background: #f0f0f0;
+  }
+  .thumb-strip::-webkit-scrollbar { display: none; }
+  .thumb {
+    width: 54px; height: 54px; border-radius: 8px;
+    cursor: pointer; border: 2.5px solid transparent;
+    flex-shrink: 0; overflow: hidden;
+    transition: border-color .15s, transform .1s;
+  }
+  .thumb:hover { transform: scale(1.06); }
+  .thumb.active { border-color: #e53935; }
+  .thumb-inner {
+    width: 100%; height: 100%;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    font-size: 20px; gap: 2px;
+  }
+  .thumb-label { font-size: 9px; font-weight: 700; color: #fff; text-shadow: 0 1px 2px rgba(0,0,0,.4); }
+  .t1 { background: linear-gradient(145deg, #ff6b9d, #ff8c69); }
+  .t2 { background: linear-gradient(145deg, #43cea2, #185a9d); }
+  .t3 { background: linear-gradient(145deg, #f7971e, #ffd200); }
+  .t4 { background: linear-gradient(145deg, #7b4fff, #c471ed); }
+  .t5 { background: linear-gradient(145deg, #f9d423, #ff4e50); }
+  .t6 { background: linear-gradient(145deg, #4e54c8, #8f94fb); }
+  .t7 { background: linear-gradient(145deg, #11998e, #38ef7d); }
+  .t8 { background: linear-gradient(145deg, #fc5c7d, #6a3093); }
+  .main-image {
+    flex: 1; position: relative; overflow: hidden;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .main-image-bg { position: absolute; inset: 0; transition: background .35s ease; }
+  .main-image-content {
+    position: relative; z-index: 1;
+    text-align: center; color: #fff; padding: 24px 16px;
+    pointer-events: none;
+  }
+  .main-image-content .product-emoji {
+    font-size: 80px; display: block; margin-bottom: 12px;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,.35));
+    animation: floatImg 3s ease-in-out infinite;
+  }
+  @keyframes floatImg { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+  .main-image-content .product-name { font-size: 22px; font-weight: 900; text-shadow: 0 2px 10px rgba(0,0,0,.4); line-height: 1.3; }
+  .main-image-content .product-sub { font-size: 13px; margin-top: 5px; opacity: .9; text-shadow: 0 1px 4px rgba(0,0,0,.3); }
+  .img-badge {
+    position: absolute; top: 12px; right: 12px;
+    background: rgba(0,0,0,.5); color: #fff;
+    font-size: 11px; font-weight: 700; padding: 4px 9px; border-radius: 12px; z-index: 2;
+  }
+  .flavor-dot-nav {
+    position: absolute; bottom: 12px; left: 50%; transform: translateX(-50%);
+    display: flex; gap: 5px; z-index: 2;
+  }
+  .flavor-dot {
+    width: 6px; height: 6px; border-radius: 50%;
+    background: rgba(255,255,255,.5); transition: all .2s; cursor: pointer;
+  }
+  .flavor-dot.active { background: #fff; width: 18px; border-radius: 3px; }
+
+  /* 오른쪽: 상품 정보 */
+  .col-info {
+    flex: 1; padding: 20px 24px 24px;
+    overflow-y: auto; border-left: 1px solid #f0f0f0;
+    display: flex; flex-direction: column; gap: 0;
+  }
+
+  /* 긴급 배너 */
+  .urgency-banner {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: #fff3e0; border: 1.5px solid #ff9800;
+    border-radius: 20px; padding: 7px 14px;
+    font-size: 13px; font-weight: 700; color: #e65100;
+    margin-bottom: 14px; align-self: flex-start;
+  }
+  .urgency-banner .dot {
+    width: 8px; height: 8px; background: #ff5722; border-radius: 50%;
+    animation: pulse 1.2s infinite; flex-shrink: 0;
+  }
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:.5;transform:scale(1.4)} }
+
+  .title { font-size: 18px; font-weight: 800; line-height: 1.55; color: #111; margin-bottom: 6px; }
+  .title .highlight { color: #e53935; }
+  .subtitle { font-size: 12.5px; color: #555; font-weight: 500; margin-bottom: 10px; line-height: 1.5; }
+
+  .badges { display: flex; gap: 5px; margin-bottom: 10px; flex-wrap: wrap; }
+  .badge { padding: 3px 8px; border-radius: 3px; font-size: 11px; font-weight: 800; }
+  .badge-sale { background: #e53935; color: #fff; }
+  .badge-hot  { background: #ff6d00; color: #fff; }
+  .badge-cert { background: #1976d2; color: #fff; }
+
+  .rating { display: flex; align-items: center; gap: 6px; font-size: 13px; margin-bottom: 12px; color: #555; }
+  .rating .stars { color: #fbc02d; }
+  .rating .count { color: #777; text-decoration: underline; cursor: pointer; }
+
+  /* 가격 */
+  .price-box { margin-bottom: 16px; padding-bottom: 14px; border-bottom: 1px solid #f0f0f0; }
+  .original-price { font-size: 13px; color: #aaa; text-decoration: line-through; }
+  .sale-row { display: flex; align-items: baseline; gap: 6px; margin-top: 2px; }
+  .discount-rate { font-size: 24px; font-weight: 900; color: #e53935; }
+  .sale-price { font-size: 26px; font-weight: 900; color: #111; }
+
+  /* 성분 강조 + 특장점 */
+  .highlight-block {
+    margin-bottom: 16px;
+    padding: 14px 16px;
+    border: 2px solid #e53935;
+    border-radius: 10px;
+    background: #fff;
+  }
+  .no-nic-row {
+    font-size: 21px;
+    font-weight: 900;
+    color: #111;
+    letter-spacing: .3px;
+    margin-bottom: 8px;
+    line-height: 1.4;
+  }
+  .no-nic-row .zero {
+    color: #e53935;
+    font-style: italic;
+  }
+  .tagline {
+    font-size: 15px;
+    font-weight: 700;
+    color: #e53935;
+    margin-bottom: 12px;
+  }
+  .feat-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+  .feat-list li {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: #222;
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    line-height: 1.5;
+  }
+  .feat-list li .em { color: #e53935; font-weight: 800; }
+  .feat-fire { font-size: 15px; flex-shrink: 0; margin-top: 1px; }
+  .feat-tag {
+    display: inline-block;
+    background: #ffebee;
+    color: #e53935;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 1px 5px;
+    border-radius: 3px;
+    margin-right: 2px;
+    flex-shrink: 0;
+  }
+
+  /* 성분 검사 (col-info 내 compact) */
+  .test-compact {
+    margin-bottom: 14px;
+    padding: 12px 14px;
+    background: #f8f9ff;
+    border: 1px solid #dde4ff;
+    border-radius: 8px;
+  }
+  .test-compact-title {
+    font-size: 11px; font-weight: 700; color: #3949ab;
+    margin-bottom: 8px; display: flex; align-items: center; gap: 4px;
+  }
+  .test-compact-chips { display: flex; gap: 6px; flex-wrap: wrap; }
+  .test-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    padding: 4px 10px; border-radius: 20px;
+    background: #ffebee; border: 1px solid #ef9a9a;
+    font-size: 12px; font-weight: 700; color: #c62828;
+  }
+  .test-chip .chip-x { font-size: 14px; font-weight: 900; }
+
+  /* 카카오 버튼 */
+  .kakao-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; padding: 13px;
+    background: #FEE500; border: none; border-radius: 8px;
+    font-size: 14px; font-weight: 800; color: #3c1e1e;
+    cursor: pointer;
+    box-shadow: 0 2px 10px rgba(254,229,0,.5);
+    transition: transform .1s, box-shadow .1s;
+    margin-bottom: 14px; line-height: 1.4; text-align: left;
+  }
+  .kakao-btn:active { transform: scale(.98); box-shadow: none; }
+  .kakao-icon {
+    width: 24px; height: 24px; background: #3c1e1e; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .kakao-icon svg { fill: #FEE500; }
+  .kakao-btn-text { display: flex; flex-direction: column; gap: 1px; }
+  .kakao-btn-main { font-size: 14px; font-weight: 800; }
+  .kakao-btn-sub { font-size: 11px; font-weight: 600; color: #7c5400; }
+
+  /* 옵션 섹션 */
+  .option-section {
+    border: 1.5px solid #e0e0e0; border-radius: 10px; overflow: hidden;
+  }
+  .option-header {
+    background: #fafafa; padding: 10px 14px;
+    font-size: 13px; font-weight: 800;
+    border-bottom: 1px solid #e0e0e0; color: #333;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .option-header .required-tag {
+    background: #e53935; color: #fff;
+    font-size: 10px; font-weight: 700; padding: 2px 5px; border-radius: 3px;
+  }
+
+  /* 드롭다운 선택 */
+  .option-select-wrap {
+    padding: 10px 12px;
+    border-bottom: 1px solid #e0e0e0;
+    position: relative;
+  }
+  .option-select {
+    width: 100%;
+    padding: 10px 36px 10px 12px;
+    border: 1.5px solid #d0d0d0;
+    border-radius: 6px;
+    font-size: 13px; font-weight: 500;
+    color: #333;
+    background: #fff;
+    appearance: none;
+    -webkit-appearance: none;
+    cursor: pointer;
+    font-family: inherit;
+    outline: none;
+    transition: border-color .15s;
+  }
+  .option-select:focus { border-color: #e53935; }
+  .option-select.placeholder { color: #999; }
+  .select-arrow {
+    position: absolute; right: 22px; top: 50%; transform: translateY(-50%);
+    pointer-events: none; color: #888; font-size: 12px;
+  }
+
+  /* 수량 */
+  .qty-row {
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 12px 14px; border-top: 1px solid #e0e0e0;
+  }
+  .qty-label { font-size: 13px; font-weight: 700; color: #333; }
+  .qty-control { display: flex; align-items: center; border: 1.5px solid #ddd; border-radius: 6px; overflow: hidden; }
+  .qty-btn {
+    width: 36px; height: 36px; background: #f5f5f5; border: none;
+    font-size: 18px; font-weight: 700; color: #555; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: background .1s;
+  }
+  .qty-btn:active { background: #ddd; }
+  .qty-val { width: 44px; text-align: center; font-size: 15px; font-weight: 800; color: #111; }
+
+  /* 선택 요약 */
+  .option-summary {
+    padding: 10px 14px; border-top: 1px solid #e0e0e0; background: #fafafa;
+    display: flex; align-items: center; justify-content: space-between;
+    min-height: 48px;
+  }
+  .summary-left { font-size: 12px; color: #666; }
+  .summary-price { font-size: 16px; font-weight: 900; color: #e53935; }
+  .summary-empty { font-size: 12px; color: #bbb; font-style: italic; }
+
+  /* ═══ 하단 풀-width ═══ */
+  .countdown-bar {
+    background: #111; color: #fff; text-align: center; padding: 12px;
+    font-size: 13px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+  }
+  .countdown-timer {
+    background: #e53935; padding: 3px 10px; border-radius: 4px;
+    font-size: 15px; font-weight: 900; letter-spacing: 1px;
+    font-variant-numeric: tabular-nums;
+  }
+  .secret-box {
+    background: #fff5f5; border: 1.5px solid #ffcdd2;
+    border-radius: 10px; padding: 16px 20px; margin: 20px 24px 0;
+  }
+  .secret-box-header { display: flex; align-items: center; justify-content: space-between; margin-bottom: 10px; }
+  .secret-label { font-size: 12px; color: #777; font-weight: 600; }
+  .secret-tag { background: #e53935; color: #fff; font-size: 12px; font-weight: 800; padding: 3px 8px; border-radius: 4px; }
+  .secret-price-row { display: flex; align-items: center; gap: 10px; }
+  .secret-original { font-size: 15px; color: #aaa; text-decoration: line-through; font-weight: 600; }
+  .arrow { font-size: 18px; color: #e53935; }
+  .secret-final { font-size: 28px; font-weight: 900; color: #e53935; }
+  .secret-final span { font-size: 16px; font-weight: 700; }
+  .cta-btn {
+    display: block; width: 100%; padding: 14px;
+    background: linear-gradient(135deg, #e53935, #c62828);
+    color: #fff; font-size: 16px; font-weight: 800; text-align: center;
+    border: none; border-radius: 8px; cursor: pointer;
+    margin-top: 12px; letter-spacing: .5px;
+    box-shadow: 0 4px 12px rgba(229,57,53,.35); transition: transform .1s;
+  }
+  .cta-btn:active { transform: scale(.98); }
+  .ingredient-banner {
+    margin: 20px 24px 0; border: 2px solid #e53935;
+    border-radius: 10px; padding: 14px 20px; text-align: center;
+  }
+  .ingredient-banner .title-row {
+    font-size: 17px; font-weight: 900; color: #111; letter-spacing: .5px;
+    display: flex; align-items: center; justify-content: center; gap: 12px; flex-wrap: wrap;
+  }
+  .ingredient-banner .item { display: inline-flex; align-items: center; gap: 3px; }
+  .ingredient-banner .x-mark { color: #e53935; font-size: 20px; font-weight: 900; }
+  .ingredient-banner .sub { margin-top: 7px; font-size: 14px; color: #e65100; font-weight: 700; }
+  .refund-badge {
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    margin: 14px 24px;
+    background: #e8f5e9; border: 1.5px solid #4caf50; border-radius: 20px;
+    padding: 9px 16px; font-size: 13px; font-weight: 700; color: #2e7d32;
+  }
+  .social-proof {
+    margin: 0 24px 20px; padding: 10px 16px;
+    background: #fffde7; border-left: 4px solid #fbc02d;
+    border-radius: 0 8px 8px 0;
+    font-size: 13px; font-weight: 600; color: #5d4037;
+  }
+  .divider { height: 8px; background: #f5f5f5; }
+  .features { padding: 20px 24px 0; }
+  .section-title { font-size: 15px; font-weight: 800; margin-bottom: 12px; color: #111; }
+  .feature-item {
+    display: flex; align-items: flex-start; gap: 8px;
+    padding: 8px 0; border-bottom: 1px solid #f0f0f0;
+    font-size: 14px; line-height: 1.55;
+  }
+  .feature-item:last-child { border-bottom: none; }
+  .feature-icon { font-size: 16px; flex-shrink: 0; margin-top: 2px; }
+  .feature-item strong { color: #e53935; }
+  .feature-tag {
+    display: inline-block; background: #e3f2fd; color: #1565c0;
+    font-size: 11px; font-weight: 700; padding: 1px 5px; border-radius: 3px; margin-right: 3px;
+  }
+  .test-section { padding: 20px 24px 0; }
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f5f5f5; padding: 10px; text-align: center; font-weight: 700; border: 1px solid #e0e0e0; color: #333; }
+  td { padding: 10px; text-align: center; border: 1px solid #e0e0e0; }
+  .result-badge {
+    display: inline-block; background: #ffebee; color: #c62828;
+    font-weight: 800; font-size: 13px; padding: 3px 10px;
+    border-radius: 4px; border: 1px solid #ef9a9a;
+  }
+  .disclaimer {
+    margin: 16px 24px 0; padding: 14px;
+    background: #fafafa; border-radius: 8px;
+    font-size: 11px; color: #888; line-height: 1.7;
+  }
+  .sticky-bottom {
+    position: sticky; bottom: 0; background: #fff;
+    padding: 10px 24px 14px; border-top: 1px solid #eee;
+    box-shadow: 0 -4px 14px rgba(0,0,0,.08); z-index: 100;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .sticky-price-info { flex: 1; }
+  .sticky-price-info .s-label { font-size: 12px; color: #888; }
+  .sticky-price-info .s-price { font-size: 20px; font-weight: 900; color: #e53935; }
+  .sticky-price-info .s-unit { font-size: 12px; color: #888; }
+  .sticky-buy-btn {
+    flex: 2; padding: 14px;
+    background: linear-gradient(135deg, #e53935, #c62828);
+    color: #fff; font-size: 16px; font-weight: 800; text-align: center;
+    border: none; border-radius: 8px; cursor: pointer;
+    box-shadow: 0 4px 12px rgba(229,57,53,.35);
+    transition: transform .1s; white-space: nowrap;
+  }
+  .sticky-buy-btn:active { transform: scale(.98); }
+  .bottom-spacer { height: 80px; }
+
+  @media (max-width: 640px) {
+    .product-top { flex-direction: column; min-height: auto; }
+    .col-gallery { width: 100%; height: 300px; position: static; max-height: 300px; }
+    .col-info { border-left: none; border-top: 1px solid #f0f0f0; padding: 16px; }
+    .secret-box, .ingredient-banner, .disclaimer,
+    .refund-badge, .social-proof { margin-left: 16px; margin-right: 16px; }
+    .features, .test-section { padding-left: 16px; padding-right: 16px; }
+    .sticky-bottom { padding: 10px 16px 12px; }
+  }
+</style>
+</head>
+<body>
+<div class="page-wrapper">
+
+  <!-- 상단 2단 -->
+  <div class="product-top">
+
+    <!-- 왼쪽: 갤러리 (단일 이미지) -->
+    <div class="col-gallery">
+      <div class="main-image">
+        <div class="main-image-bg" id="mainBg" style="background:linear-gradient(145deg,#ff6b9d,#ff8c69);"></div>
+        <div class="main-image-content">
+          <span class="product-emoji" id="mainEmoji">🍓</span>
+          <div class="product-name">말론바 ZERO</div>
+          <div class="product-sub" id="mainFlavor">맛을 선택해 주세요</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 오른쪽: 상품 정보 -->
+    <div class="col-info">
+
+      <!-- 긴급 배너 -->
+      <div class="urgency-banner">
+        <span class="dot"></span>
+        최근 7일 동안 <strong>56,480개</strong> 판매됐어요!
+      </div>
+
+      <!-- 타이틀 -->
+      <div class="title">[<span class="highlight">★ 3+1 비밀링크 ★</span>] 말론바 ZERO</div>
+      <div class="subtitle">공인 인증기관 무니코틴 인증 | 말론바 제로만의 압도적인 타격감과 맛을 느껴보세요</div>
+
+      <div class="badges">
+        <span class="badge badge-sale">비밀특가</span>
+        <span class="badge badge-hot">HOT</span>
+        <span class="badge badge-cert">무니코틴 인증</span>
+      </div>
+
+      <div class="rating">
+        <span class="stars">★★★★★</span>
+        <strong>4.9</strong>
+        <span class="count">리뷰 8,240건</span>
+      </div>
+
+      <!-- 가격 -->
+      <div class="price-box">
+        <div class="original-price">36,000원</div>
+        <div class="sale-row">
+          <span class="discount-rate">28%</span>
+          <span class="sale-price">26,000원</span>
+        </div>
+      </div>
+
+      <!-- 성분 강조 + 특장점 -->
+      <div class="highlight-block">
+        <div class="no-nic-row">
+          [ 니코틴&nbsp;<span class="zero">ZERO</span>&nbsp;&nbsp;타르&nbsp;<span class="zero">ZERO</span>&nbsp;&nbsp;유사니코틴&nbsp;<span class="zero">ZERO</span> ]
+        </div>
+        <div class="tagline">말론바 제로만의 압도적인 타격감 🔥</div>
+        <ul class="feat-list">
+          <li><span class="feat-fire">🔥</span><span><span class="feat-tag">[특허 출원]</span> <span class="em">무니코틴 타격감 극대화</span> 구조</span></li>
+          <li><span class="feat-fire">🔥</span><span><span class="em">액상충전 X</span> 간편한 일회용</span></li>
+          <li><span class="feat-fire">🔥</span><span><span class="em">누수 ZERO</span> : 말론의 기술력이 만든 누수 방지 시스템</span></li>
+          <li><span class="feat-fire">🔥</span><span>하나로 <span class="em">2주도 거뜬한 21ml 초대용량</span></span></li>
+        </ul>
+      </div>
+
+      <!-- 성분 검사 결과 -->
+      <div class="test-section" style="padding:0 0 6px;">
+        <div class="section-title">말론바 제로 성분 검사 결과</div>
+        <table>
+          <thead><tr><th>시험항목</th><th>단위</th><th>결과</th></tr></thead>
+          <tbody>
+            <tr><td>니코틴 (nicotine)</td><td>%</td><td><span class="result-badge">불검출</span></td></tr>
+            <tr><td>메틸니코틴 (methylnicotine)</td><td>%</td><td><span class="result-badge">불검출</span></td></tr>
+            <tr><td>유사니코틴 유도체</td><td>%</td><td><span class="result-badge">불검출</span></td></tr>
+          </tbody>
+        </table>
+        <div style="font-size:11px;color:#999;line-height:1.7;margin-top:10px;margin-bottom:14px;">
+          ※ 말론바 제로는 니코틴(합성,메틸니코틴)이 함유되지 않은 제품으로, 관세청과 식약처 인증기관으로부터 무니코틴 인증을 받았습니다.<br>
+          ※ 말론바 제로는 의약외품이 아니며, 질병의 예방·치료 등 인체에 대한 의학적 효능·효과를 제공하지 않습니다.
+        </div>
+      </div>
+
+      <!-- 카카오 채널 -->
+      <button class="kakao-btn" onclick="alert('카카오 채널로 이동합니다.')">
+        <div class="kakao-icon">
+          <svg width="14" height="13" viewBox="0 0 14 13">
+            <path d="M7 0C3.134 0 0 2.462 0 5.5c0 1.956 1.174 3.68 2.965 4.695L2.2 13l3.43-2.295C5.868 10.895 6.427 10.95 7 10.95 10.866 10.95 14 8.488 14 5.45S10.866 0 7 0z"/>
+          </svg>
+        </div>
+        <div class="kakao-btn-text">
+          <span class="kakao-btn-main">카카오톡 채널 추가하기</span>
+          <span class="kakao-btn-sub">채널 추가 시 3,000원 할인쿠폰 즉시 발급</span>
+        </div>
+      </button>
+
+      <!-- 옵션 선택 -->
+      <div class="option-section">
+        <div class="option-header">
+          맛 선택 <span class="required-tag">필수</span>
+        </div>
+
+        <div class="option-select-wrap">
+          <select class="option-select placeholder" id="flavorSelect" onchange="onSelectFlavor(this)">
+            <option value="" disabled selected>– [필수] 옵션을 선택해 주세요 –</option>
+            <option value="0">🍓 딸기</option>
+            <option value="1">🍑 복숭아</option>
+            <option value="2">🍇 포도</option>
+            <option value="3">🍃 민트</option>
+            <option value="4">🍋 레몬</option>
+            <option value="5">🫐 블루베리</option>
+            <option value="6">🍈 청포도</option>
+            <option value="7">🌹 로즈</option>
+          </select>
+          <span class="select-arrow">▼</span>
+        </div>
+
+        <div class="qty-row">
+          <span class="qty-label">수량</span>
+          <div class="qty-control">
+            <button class="qty-btn" onclick="changeQty(-1)">−</button>
+            <span class="qty-val" id="qtyVal">1</span>
+            <button class="qty-btn" onclick="changeQty(1)">+</button>
+          </div>
+        </div>
+
+        <div class="option-summary" id="optionSummary">
+          <span class="summary-empty">옵션을 선택해 주세요</span>
+          <span></span>
+        </div>
+      </div>
+
+    </div>
+  </div><!-- /.product-top -->
+
+  <!-- 하단 풀-width -->
+  <div class="full-sections">
+
+    <div class="bottom-spacer"></div>
+  </div>
+
+  <!-- 하단 고정 구매 바 -->
+  <div class="sticky-bottom">
+    <div class="sticky-price-info">
+      <div class="s-label">총 금액</div>
+      <span class="s-price" id="stickyPrice">26,000</span>
+      <span class="s-unit">원 · 무료배송</span>
+    </div>
+    <button class="sticky-buy-btn">지금 바로 구매하기 →</button>
+  </div>
+
+</div>
+
+<script>
+  const flavors = [
+    { name:'딸기',    emoji:'🍓', bg:'linear-gradient(145deg,#ff6b9d,#ff8c69)', sub:'딸기 · 21ml 카트리지' },
+    { name:'복숭아',  emoji:'🍑', bg:'linear-gradient(145deg,#f7971e,#ffd200)', sub:'복숭아 · 21ml 카트리지' },
+    { name:'포도',    emoji:'🍇', bg:'linear-gradient(145deg,#7b4fff,#c471ed)', sub:'포도 · 21ml 카트리지' },
+    { name:'민트',    emoji:'🍃', bg:'linear-gradient(145deg,#43cea2,#185a9d)', sub:'민트 · 21ml 카트리지' },
+    { name:'레몬',    emoji:'🍋', bg:'linear-gradient(145deg,#f9d423,#ff4e50)', sub:'레몬 · 21ml 카트리지' },
+    { name:'블루베리',emoji:'🫐', bg:'linear-gradient(145deg,#4e54c8,#8f94fb)', sub:'블루베리 · 21ml 카트리지' },
+    { name:'청포도',  emoji:'🍈', bg:'linear-gradient(145deg,#11998e,#38ef7d)', sub:'청포도 · 21ml 카트리지' },
+    { name:'로즈',    emoji:'🌹', bg:'linear-gradient(145deg,#fc5c7d,#6a3093)', sub:'로즈 · 21ml 카트리지' },
+  ];
+
+  let currentIdx = -1;
+  let qty = 1;
+  const BASE = 26000;
+
+  function switchImage(idx) {
+    currentIdx = idx;
+    const f = flavors[idx];
+    document.getElementById('mainBg').style.background = f.bg;
+    document.getElementById('mainEmoji').textContent = f.emoji;
+    document.getElementById('mainFlavor').textContent = f.sub;
+  }
+
+  function onSelectFlavor(sel) {
+    sel.classList.remove('placeholder');
+    const idx = parseInt(sel.value);
+    switchImage(idx);
+    updateSummary();
+  }
+
+  function changeQty(delta) {
+    qty = Math.max(1, Math.min(10, qty + delta));
+    document.getElementById('qtyVal').textContent = qty;
+    updateSummary();
+  }
+
+  function updateSummary() {
+    const sel = document.getElementById('flavorSelect');
+    const summary = document.getElementById('optionSummary');
+    if (sel.value === '') {
+      summary.innerHTML = '<span class="summary-empty">옵션을 선택해 주세요</span><span></span>';
+      return;
+    }
+    const name = flavors[parseInt(sel.value)].name;
+    const total = (BASE * qty).toLocaleString('ko-KR');
+    document.getElementById('stickyPrice').textContent = total;
+    summary.innerHTML = `
+      <div class="summary-left">
+        ${name} · ${qty}개
+        <div style="font-size:11px;color:#aaa;margin-top:2px;">3+1 구성 · 무료배송</div>
+      </div>
+      <div class="summary-price">${total}원</div>`;
+  }
+
+</script>
+</body>
+</html>
